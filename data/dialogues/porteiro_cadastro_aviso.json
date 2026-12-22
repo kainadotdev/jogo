@@ -1,0 +1,7 @@
+{
+  "id": "porteiro_cadastro_aviso",
+  "nodes": {
+    "start": {"speaker": "porteiro", "emotion": "surpreso", "text": "Ei! Você ainda não fez seu cadastro?", "next": "n2"},
+    "n2": {"speaker": "porteiro", "emotion": "neutro", "text": "Entre na sala à sua direita para realizar o cadastro inicial. Sem ele, a catraca não libera.", "next": ""}
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "columns": 8,
+ "names": [
+  "track_a",
+  "track_b",
+  "line_b",
+  "line_t",
+  "curb_out",
+  "curb_in",
+  "curb_tick",
+  "start_line",
+  "start_line_b",
+  "finish_a",
+  "finish_b",
+  "grass_in",
+  "concrete",
+  "fence_athl",
+  "ad_ifrn",
+  "ad_cnat",
+  "ad_green",
+  "stand_back"
+ ],
+ "solid": []
+}

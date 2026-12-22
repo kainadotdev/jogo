@@ -1,0 +1,13 @@
+{
+  "_nota": "Parâmetros do teste de atletismo. Veja docs/ATHLETICS_MINIGAME.md para a justificativa dos valores.",
+  "distance_m": 100,
+  "px_per_m": 12.8,
+  "start_x": 100,
+  "finish_x": 1380,
+  "lane_y": 184,
+  "model": {"max_speed": 170.0, "tap_gain": 15.0, "drag_base": 5.0, "drag_lin": 0.30},
+  "thresholds_s": {"good": 13.0, "excellent": 11.5},
+  "rewards": {"participation": 2, "good": 4, "excellent": 4},
+  "full_reward_attempts_per_day": 3,
+  "time_cost_minutes": 10
+}

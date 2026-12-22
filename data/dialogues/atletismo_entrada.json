@@ -1,0 +1,13 @@
+{
+  "id": "atletismo_entrada",
+  "nodes": {
+    "start": {
+      "speaker": "narrador",
+      "text": "Placa: ATLETISMO. Teste de corrida de 100 m. Aperte ESPAÇO bem rápido para ganhar velocidade: quanto menor o tempo, mais tampinhas.",
+      "choices": [
+        {"text": "Participar do teste de atletismo", "effects": [{"type": "start_minigame", "id": "athletics"}], "next": ""},
+        {"text": "Agora não", "next": ""}
+      ]
+    }
+  }
+}

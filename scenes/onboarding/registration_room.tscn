@@ -1,0 +1,106 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/onboarding/registration_room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/onboarding/registration_terminal.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/onboarding/computador_cadastro.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/props/relogio.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/props/quadro_branco.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/armario.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/vaso_planta.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/props/bebedouro.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/banco.png" id="9"]
+
+[sub_resource type="RectangleShape2D" id="rs1"]
+size = Vector2(56, 32)
+
+[sub_resource type="RectangleShape2D" id="rs2"]
+size = Vector2(46, 12)
+
+[sub_resource type="RectangleShape2D" id="rs3"]
+size = Vector2(26, 12)
+
+[sub_resource type="RectangleShape2D" id="rs4"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="rs5"]
+size = Vector2(14, 8)
+
+[node name="RegistrationRoom" type="Node2D"]
+script = ExtResource("1")
+
+[node name="RelogioSala" type="Sprite2D" parent="."]
+centered = false
+offset = Vector2(-8, -16)
+texture = ExtResource("4")
+position = Vector2(447, 42)
+
+
+[node name="QuadroSala" type="Sprite2D" parent="."]
+centered = false
+offset = Vector2(-24, -32)
+texture = ExtResource("5")
+position = Vector2(405, 48)
+
+
+[node name="ArmarioSala" type="StaticBody2D" parent="."]
+position = Vector2(529, 70)
+collision_layer = 1
+
+[node name="Shape" type="CollisionShape2D" parent="./ArmarioSala"]
+position = Vector2(0, -6)
+shape = SubResource("rs3")
+
+[node name="Sprite" type="Sprite2D" parent="./ArmarioSala"]
+centered = false
+offset = Vector2(-15, -42)
+texture = ExtResource("6")
+
+
+[node name="VasoSala1" type="StaticBody2D" parent="."]
+position = Vector2(535, 280)
+collision_layer = 1
+
+[node name="Shape" type="CollisionShape2D" parent="./VasoSala1"]
+position = Vector2(0, -4)
+shape = SubResource("rs4")
+
+[node name="Sprite" type="Sprite2D" parent="./VasoSala1"]
+centered = false
+offset = Vector2(-10, -28)
+texture = ExtResource("7")
+
+
+[node name="VasoSala2" type="StaticBody2D" parent="."]
+position = Vector2(367, 274)
+collision_layer = 1
+
+[node name="Shape" type="CollisionShape2D" parent="./VasoSala2"]
+position = Vector2(0, -4)
+shape = SubResource("rs4")
+
+[node name="Sprite" type="Sprite2D" parent="./VasoSala2"]
+centered = false
+offset = Vector2(-10, -28)
+texture = ExtResource("7")
+
+
+[node name="BebedouroSala" type="StaticBody2D" parent="."]
+position = Vector2(535, 138)
+collision_layer = 1
+
+[node name="Shape" type="CollisionShape2D" parent="./BebedouroSala"]
+position = Vector2(0, -4)
+shape = SubResource("rs5")
+
+[node name="Sprite" type="Sprite2D" parent="./BebedouroSala"]
+centered = false
+offset = Vector2(-9, -32)
+texture = ExtResource("8")
+
+
+[node name="BancoSala" type="Sprite2D" parent="."]
+centered = false
+offset = Vector2(-18, -22)
+texture = ExtResource("9")
+position = Vector2(507, 268)
+

@@ -1,0 +1,49 @@
+[gd_resource type="TileSet" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/athletics/athletics.png" id="1_o4sf8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wf6nh"]
+texture = ExtResource("1_o4sf8")
+0:0/0 = 0
+0:0/0/custom_data_0 = "track_a"
+1:0/0 = 0
+1:0/0/custom_data_0 = "track_b"
+2:0/0 = 0
+2:0/0/custom_data_0 = "line_b"
+3:0/0 = 0
+3:0/0/custom_data_0 = "line_t"
+4:0/0 = 0
+4:0/0/custom_data_0 = "curb_out"
+5:0/0 = 0
+5:0/0/custom_data_0 = "curb_in"
+6:0/0 = 0
+6:0/0/custom_data_0 = "curb_tick"
+7:0/0 = 0
+7:0/0/custom_data_0 = "start_line"
+0:1/0 = 0
+0:1/0/custom_data_0 = "start_line_b"
+1:1/0 = 0
+1:1/0/custom_data_0 = "finish_a"
+2:1/0 = 0
+2:1/0/custom_data_0 = "finish_b"
+3:1/0 = 0
+3:1/0/custom_data_0 = "grass_in"
+4:1/0 = 0
+4:1/0/custom_data_0 = "concrete"
+5:1/0 = 0
+5:1/0/custom_data_0 = "fence_athl"
+6:1/0 = 0
+6:1/0/custom_data_0 = "ad_ifrn"
+7:1/0 = 0
+7:1/0/custom_data_0 = "ad_cnat"
+0:2/0 = 0
+0:2/0/custom_data_0 = "ad_green"
+1:2/0 = 0
+1:2/0/custom_data_0 = "stand_back"
+
+[resource]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+custom_data_layer_0/name = "name"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_wf6nh")

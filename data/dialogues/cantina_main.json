@@ -1,0 +1,26 @@
+{
+  "id": "cantina_main",
+  "nodes": {
+    "start": {
+      "speaker": "cantina",
+      "text": "Fala, calouro! Rosquinha fresquinha saindo agora!",
+      "choices": [
+        {
+          "text": "Quero ver o que tem.",
+          "effects": [
+            {
+              "type": "open_shop",
+              "id": "cantina"
+            }
+          ],
+          "next": ""
+        },
+        {
+          "text": "Só olhando.",
+          "next": ""
+        }
+      ],
+      "emotion": "feliz"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sofia_main",
+  "nodes": {
+    "start": {
+      "branch": [
+        {
+          "if": {
+            "flag": "sofia_apresentada"
+          },
+          "next": "retorno"
+        }
+      ],
+      "next": "intro"
+    },
+    "intro": {
+      "speaker": "sofia",
+      "text": "Ei, calouro! Sou a Sofia, nome provisório, mas vai ser famoso: a futura campeã do campus! Competir é comigo mesma!",
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "sofia_apresentada"
+        }
+      ],
+      "next": "menu",
+      "emotion": "feliz"
+    },
+    "retorno": {
+      "speaker": "sofia",
+      "text": "E aí! Já ganhou alguma coisa hoje?",
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "player",
+      "text": "",
+      "choices": [
+        {
+          "text": "Ouviu algo estranho por aqui?",
+          "next": "estranho"
+        },
+        {
+          "text": "Me conta sobre você.",
+          "next": "sobre"
+        },
+        {
+          "text": "Tchau.",
+          "next": ""
+        }
+      ]
+    },
+    "estranho": {
+      "branch": [
+        {
+          "if": {
+            "period": [
+              "noite"
+            ]
+          },
+          "next": "estranho_noite"
+        }
+      ],
+      "next": "estranho_dia"
+    },
+    "estranho_dia": {
+      "speaker": "sofia",
+      "text": "De dia só escuto professor. Volta à noite que o campus fica diferente.",
+      "next": "menu"
+    },
+    "estranho_noite": {
+      "speaker": "sofia",
+      "text": "Ontem à noite ouvi uma furadeira ou algo assim perto do auditório. Quem faz obra a essa hora?",
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_barulho_noturno"
+        }
+      ],
+      "next": "menu",
+      "emotion": "surpreso"
+    },
+    "sobre": {
+      "branch": [
+        {
+          "if": {
+            "flag": "sofia_sobre_feito"
+          },
+          "next": "sobre_repete"
+        }
+      ],
+      "next": "sobre_novo"
+    },
+    "sobre_novo": {
+      "speaker": "sofia",
+      "text": "Eu quero medalha, troféu, tudo! Querer é poder, eu acho... Só preciso começar a tentar de verdade.",
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "sofia_sobre_feito"
+        },
+        {
+          "type": "affinity",
+          "id": "sofia",
+          "amount": 3
+        }
+      ],
+      "next": "menu",
+      "emotion": "feliz"
+    },
+    "sobre_repete": {
+      "speaker": "sofia",
+      "text": "Já te contei tudo! Agora deixa eu focar.",
+      "next": "menu"
+    }
+  }
+}

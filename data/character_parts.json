@@ -1,0 +1,157 @@
+{
+  "_nota": "Catálogo de partes do personagem. Para adicionar uma opção: gere os PNGs em assets/characters/parts/{walk,run,face}/ e inclua a entrada aqui.",
+  "frames": {
+    "walk": [
+      16,
+      24
+    ],
+    "run": [
+      16,
+      24
+    ],
+    "face": [
+      48,
+      48
+    ]
+  },
+  "genders": [
+    {
+      "id": "masculino",
+      "name": "Masculino",
+      "shape": "masc"
+    },
+    {
+      "id": "feminino",
+      "name": "Feminino",
+      "shape": "fem"
+    },
+    {
+      "id": "neutro",
+      "name": "Neutro",
+      "shape": "masc"
+    }
+  ],
+  "skins": [
+    {
+      "id": "palido",
+      "name": "Pálida",
+      "color": "#f6d9bd"
+    },
+    {
+      "id": "clara",
+      "name": "Clara",
+      "color": "#e3b48b"
+    },
+    {
+      "id": "parda",
+      "name": "Parda",
+      "color": "#c58f66"
+    },
+    {
+      "id": "morena",
+      "name": "Morena",
+      "color": "#8d5a3c"
+    },
+    {
+      "id": "escura",
+      "name": "Escura",
+      "color": "#5b3a29"
+    }
+  ],
+  "hair_colors": [
+    {
+      "id": "preto",
+      "name": "Preto",
+      "color": "#1e1a22"
+    },
+    {
+      "id": "castanho",
+      "name": "Castanho",
+      "color": "#5a3a28"
+    },
+    {
+      "id": "loiro",
+      "name": "Loiro",
+      "color": "#e8c75a"
+    },
+    {
+      "id": "ruivo",
+      "name": "Ruivo",
+      "color": "#b5533c"
+    },
+    {
+      "id": "cinza",
+      "name": "Cinza",
+      "color": "#9aa3b5"
+    },
+    {
+      "id": "azul",
+      "name": "Azul",
+      "color": "#3b82d6"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa",
+      "color": "#ee7fb0"
+    }
+  ],
+  "hairs": [
+    {
+      "id": "curto",
+      "name": "Curto"
+    },
+    {
+      "id": "raspado",
+      "name": "Raspado"
+    },
+    {
+      "id": "chanel",
+      "name": "Chanel"
+    },
+    {
+      "id": "longo",
+      "name": "Longo"
+    },
+    {
+      "id": "cacheado",
+      "name": "Cacheado"
+    },
+    {
+      "id": "coque",
+      "name": "Coque"
+    },
+    {
+      "id": "rabo",
+      "name": "Rabo de cavalo"
+    }
+  ],
+  "outfits": [
+    {
+      "id": "farda",
+      "name": "Farda do IFRN"
+    },
+    {
+      "id": "moletom",
+      "name": "Moletom"
+    },
+    {
+      "id": "camiseta",
+      "name": "Camiseta e bermuda"
+    },
+    {
+      "id": "jaqueta_azul",
+      "name": "Jaqueta azul"
+    },
+    {
+      "id": "jaqueta_verde",
+      "name": "Jaqueta verde"
+    }
+  ],
+  "defaults": {
+    "gender": "neutro",
+    "skin": "clara",
+    "hair": "curto",
+    "hair_color": "castanho",
+    "outfit": "jaqueta_azul"
+  }
+}

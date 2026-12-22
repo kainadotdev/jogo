@@ -1,0 +1,7 @@
+{
+  "id": "atendente_cadastro",
+  "nodes": {
+    "start": {"speaker": "atendente", "emotion": "feliz", "text": "Bom dia! Vou fazer o seu cadastro agora.", "next": "n2"},
+    "n2": {"speaker": "atendente", "emotion": "feliz", "text": "Sorria!", "next": ""}
+  }
+}

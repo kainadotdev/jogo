@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://8bdp14l4ahnv"]
+
+[ext_resource type="Texture2D" uid="uid://d0j6jt7w8gyej" path="res://assets/maps/portaria_exterior.png" id="2_0jp7i"]
+[ext_resource type="Texture2D" uid="uid://dn0d50v8pwhxo" path="res://assets/maps/ceu.png" id="ceu_tex"]
+[ext_resource type="Script" uid="uid://co82gtstr2w8b" path="res://scripts/world/cloud_drift.gd" id="cloud_sc"]
+[ext_resource type="Script" uid="uid://b2tisgytrixa1" path="res://scripts/world/level_base.gd" id="lvl"]
+[ext_resource type="Texture2D" uid="uid://et6hnfg6uls6" path="res://assets/maps/nuvens.png" id="nuvens_tex"]
+[ext_resource type="Script" uid="uid://cxcepd8ek4nj7" path="res://scripts/world/area_transition.gd" id="trans"]
+
+[sub_resource type="RectangleShape2D" id="rs1"]
+size = Vector2(421, 112)
+
+[sub_resource type="RectangleShape2D" id="rs2"]
+size = Vector2(86, 112)
+
+[sub_resource type="RectangleShape2D" id="rs3"]
+size = Vector2(94, 112)
+
+[sub_resource type="RectangleShape2D" id="rs4"]
+size = Vector2(96, 112)
+
+[sub_resource type="RectangleShape2D" id="rs5"]
+size = Vector2(160, 112)
+
+[sub_resource type="RectangleShape2D" id="rs6"]
+size = Vector2(512, 112)
+
+[sub_resource type="RectangleShape2D" id="rs11"]
+size = Vector2(7, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmg03"]
+size = Vector2(118.5, 90)
+
+[sub_resource type="RectangleShape2D" id="rs14"]
+size = Vector2(116, 22)
+
+[node name="PortariaExterior" type="Node2D" unique_id=821513106]
+script = ExtResource("lvl")
+level_id = "portaria_exterior"
+use_camera_limits = true
+camera_limits = Rect2i(-798, -3, 4084, 820)
+
+[node name="Mapa" type="Sprite2D" parent="." unique_id=1491898650]
+z_index = -10
+position = Vector2(-798, -3)
+texture = ExtResource("2_0jp7i")
+centered = false
+
+[node name="Colisoes" type="StaticBody2D" parent="." unique_id=426224047]
+
+[node name="MuroEsquerdo" type="CollisionShape2D" parent="Colisoes" unique_id=111797497]
+position = Vector2(210.5, 40)
+shape = SubResource("rs1")
+
+[node name="BlocoAzulEsq" type="CollisionShape2D" parent="Colisoes" unique_id=445209602]
+position = Vector2(583, 40)
+shape = SubResource("rs2")
+
+[node name="PortaEsq" type="CollisionShape2D" parent="Colisoes" unique_id=229869875]
+position = Vector2(673, 40)
+shape = SubResource("rs3")
+
+[node name="CatracaVisual" type="CollisionShape2D" parent="Colisoes" unique_id=709640084]
+position = Vector2(768, 40)
+shape = SubResource("rs4")
+
+[node name="BaiaDireita" type="CollisionShape2D" parent="Colisoes" unique_id=401215343]
+position = Vector2(896, 40)
+shape = SubResource("rs5")
+
+[node name="BlocoAzulDir" type="CollisionShape2D" parent="Colisoes" unique_id=722161367]
+position = Vector2(984, 40)
+shape = SubResource("rs2")
+
+[node name="MuroDireito" type="CollisionShape2D" parent="Colisoes" unique_id=109052659]
+position = Vector2(1248, 40)
+shape = SubResource("rs6")
+
+[node name="ConeEsq" type="CollisionShape2D" parent="Colisoes" unique_id=1813231461]
+position = Vector2(594.5, 155)
+shape = SubResource("rs11")
+
+[node name="ConeDir" type="CollisionShape2D" parent="Colisoes" unique_id=981517457]
+position = Vector2(1010.5, 155)
+shape = SubResource("rs11")
+
+[node name="Portaria" type="CollisionShape2D" parent="Colisoes" unique_id=367932335]
+position = Vector2(480.75, 29)
+shape = SubResource("RectangleShape2D_qmg03")
+
+[node name="ColisoesMapa" type="StaticBody2D" parent="." unique_id=1314575765]
+position = Vector2(-798, -3)
+
+[node name="MuroOeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=383789781]
+polygon = PackedVector2Array(0, -20, 798, -20, 798, 99, 745, 99, 745, 116, 662, 116, 662, 99, 625, 99, 588, 152, 525, 189, 485, 187, 427, 178, 376, 218, 0, 218)
+
+[node name="JardimLeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=620645481]
+polygon = PackedVector2Array(2302, -20, 3427, -20, 3427, 192, 3412, 205, 2704, 205, 2628, 138, 2535, 128, 2478, 99, 2442, 99, 2442, 114, 2362, 114, 2362, 99, 2302, 99)
+
+[node name="MeioFioAvenida" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=980009185]
+polygon = PackedVector2Array(0, 296, 3530, 296, 3530, 830, 0, 830)
+
+[node name="MeioFioAvenidaLeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1298783272]
+polygon = PackedVector2Array(3798, 296, 4084, 296, 4084, 830, 3798, 830)
+
+[node name="RuaLateralNorte" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=699738955]
+polygon = PackedVector2Array(3530, -20, 3798, -20, 3798, 206, 3530, 206)
+
+[node name="RuaLateralSul" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1181615919]
+polygon = PackedVector2Array(3530, 262, 3798, 262, 3798, 830, 3530, 830)
+
+[node name="BordaOeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1099957179]
+polygon = PackedVector2Array(-20, -20, 0, -20, 0, 830, -20, 830)
+
+[node name="BordaLeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=407753465]
+polygon = PackedVector2Array(4084, -20, 4104, -20, 4104, 830, 4084, 830)
+
+[node name="BordaNorteLeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=63910227]
+polygon = PackedVector2Array(3798, -20, 4084, -20, 4084, 4, 3798, 4)
+
+[node name="BordaNorte" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1545678279]
+polygon = PackedVector2Array(3427, -20, 3530, -20, 3530, 4, 3427, 4)
+
+[node name="PosteEsquina" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=688071924]
+polygon = PackedVector2Array(3465, 229, 3474, 229, 3474, 237, 3465, 237)
+
+[node name="PosteFino" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=2043645974]
+polygon = PackedVector2Array(3440, 193, 3445, 193, 3445, 200, 3440, 200)
+
+[node name="PostePlaca" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1194997137]
+polygon = PackedVector2Array(3502, 244, 3507, 244, 3507, 251, 3502, 251)
+
+[node name="GradilSulOeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1433834074]
+polygon = PackedVector2Array(3429, 262, 3503, 262, 3503, 275, 3429, 275)
+
+[node name="GradilSulLeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=241754815]
+polygon = PackedVector2Array(3820, 262, 3917, 262, 3917, 275, 3820, 275)
+
+[node name="GradilRuaOeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1983472380]
+polygon = PackedVector2Array(3520, 40, 3529, 40, 3529, 180, 3520, 180)
+
+[node name="GradilRuaLeste" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1080885654]
+polygon = PackedVector2Array(3801, 68, 3810, 68, 3810, 187, 3801, 187)
+
+[node name="Tronco1" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=199725367]
+polygon = PackedVector2Array(3858, 114, 3870, 114, 3870, 123, 3858, 123)
+
+[node name="Tronco2" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1981011524]
+polygon = PackedVector2Array(3948, 84, 3960, 84, 3960, 93, 3948, 93)
+
+[node name="Tronco3" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1198341160]
+polygon = PackedVector2Array(4027, 143, 4039, 143, 4039, 152, 4027, 152)
+
+[node name="Tronco4" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=1193436968]
+polygon = PackedVector2Array(3897, 194, 3909, 194, 3909, 203, 3897, 203)
+
+[node name="Tronco5" type="CollisionPolygon2D" parent="ColisoesMapa" unique_id=2128859703]
+polygon = PackedVector2Array(4007, 233, 4019, 233, 4019, 242, 4007, 242)
+
+[node name="EntradaPortaria" type="Area2D" parent="." unique_id=1277524330]
+position = Vector2(475, 106)
+script = ExtResource("trans")
+target_level = "res://scenes/onboarding/registration_area.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntradaPortaria" unique_id=453920717]
+position = Vector2(5, -18)
+shape = SubResource("rs14")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=575563393]
+position = Vector2(469, 152)
+
+[node name="Ceu" type="Sprite2D" parent="." unique_id=132478887]
+z_index = -20
+texture_repeat = 2
+position = Vector2(-798, 0)
+texture = ExtResource("ceu_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4084, 36)
+
+[node name="Nuvens" type="Node2D" parent="." unique_id=1423244393]
+z_index = -15
+position = Vector2(642, 0)
+script = ExtResource("cloud_sc")
+cloud_texture = ExtResource("nuvens_tex")
+
+[node name="Nuvens2" type="Node2D" parent="." unique_id=2134565970]
+z_index = -15
+position = Vector2(-1278, 0)
+script = ExtResource("cloud_sc")
+cloud_texture = ExtResource("nuvens_tex")
+
+[node name="Nuvens3" type="Node2D" parent="." unique_id=1088384853]
+z_index = -15
+position = Vector2(-318, 0)
+script = ExtResource("cloud_sc")
+cloud_texture = ExtResource("nuvens_tex")
+
+[node name="Nuvens4" type="Node2D" parent="." unique_id=1775791355]
+z_index = -15
+position = Vector2(1602, 0)
+script = ExtResource("cloud_sc")
+cloud_texture = ExtResource("nuvens_tex")
+
+[node name="Nuvens5" type="Node2D" parent="." unique_id=296955750]
+z_index = -15
+position = Vector2(2562, 0)
+script = ExtResource("cloud_sc")
+cloud_texture = ExtResource("nuvens_tex")
+
+[node name="Nuvens6" type="Node2D" parent="." unique_id=1751382337]
+z_index = -15
+position = Vector2(3522, 0)
+script = ExtResource("cloud_sc")
+cloud_texture = ExtResource("nuvens_tex")

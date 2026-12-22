@@ -1,0 +1,27 @@
+{
+  "events": [
+    {
+      "id": "anoitecer",
+      "if": {
+        "period": [
+          "noite"
+        ]
+      },
+      "message": "Anoitece no CNAT. O campus fica mais vazio...",
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "anoiteceu"
+        }
+      ]
+    },
+    {
+      "id": "segundo_dia",
+      "if": {
+        "day_min": 2
+      },
+      "message": "Um novo dia começa no CNAT.",
+      "effects": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "porteiro_interfone",
+  "nodes": {
+    "start": {"speaker": "narrador", "text": "O interfone da sala toca. É o porteiro.", "next": "n2"},
+    "n2": {"speaker": "porteiro", "emotion": "feliz", "text": "Opa, cadastro concluído, {player}! Agora você já pode usar a catraca.", "next": "n3"},
+    "n3": {"speaker": "porteiro", "emotion": "feliz", "text": "É só voltar aqui no saguão e passar. Boa estadia no campus!", "next": ""}
+  }
+}

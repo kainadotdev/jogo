@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "rosquinha",
+      "name": "Rosquinha",
+      "description": "Rosquinha fresquinha da cantina. Boca cheia ninguém desconfia de nada.",
+      "categories": [
+        "consumivel"
+      ],
+      "price": 3,
+      "consumable": true,
+      "use_effects": [
+        {
+          "type": "suspicion",
+          "amount": -2
+        },
+        {
+          "type": "toast",
+          "text": "Nhac! Ninguém suspeita de quem está comendo.",
+          "kind": "info"
+        }
+      ]
+    },
+    {
+      "id": "caderno_de_anotacoes",
+      "name": "Caderno de anotações",
+      "description": "Um caderno com dicas rabiscadas. Use para lembrar o que fazer agora.",
+      "categories": [
+        "missao"
+      ],
+      "price": 8,
+      "consumable": false,
+      "use_effects": [
+        {
+          "type": "show_hint"
+        }
+      ]
+    },
+    {
+      "id": "botton_verde",
+      "name": "Botton verde",
+      "description": "Um botton verde, desses que o KN costuma usar. Parece ter sido perdido.",
+      "categories": [
+        "colecionavel",
+        "missao"
+      ],
+      "consumable": false
+    },
+    {
+      "id": "cracha_temporario",
+      "name": "Crachá temporário",
+      "description": "Crachá de visitante com validade curta. Abre portas que normalmente estão trancadas.",
+      "categories": [
+        "missao"
+      ],
+      "discardable": false,
+      "giftable": false
+    },
+    {
+      "id": "papel_rasgado",
+      "name": "Papel rasgado",
+      "description": "Pedaço de um ofício rasgado. Falta quase tudo, mas o cabeçalho ainda está legível.",
+      "categories": [
+        "investigacao"
+      ],
+      "clue_id": "c_papel_rasgado",
+      "discardable": false,
+      "giftable": false
+    },
+    {
+      "id": "amostra_pedra",
+      "name": "Fragmento de rocha",
+      "description": "Rocha pequena com poeira esverdeada. Ninguém sabe de onde veio.",
+      "categories": [
+        "investigacao"
+      ],
+      "clue_id": "c_amostra_pedra",
+      "discardable": false,
+      "giftable": false
+    }
+  ]
+}

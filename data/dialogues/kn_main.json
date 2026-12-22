@@ -1,0 +1,181 @@
+{
+  "id": "kn_main",
+  "nodes": {
+    "start": {
+      "branch": [
+        {
+          "if": {
+            "flag": "kn_apresentado"
+          },
+          "next": "retorno"
+        }
+      ],
+      "next": "intro"
+    },
+    "intro": {
+      "speaker": "kn",
+      "text": "Eeeei! Você também é calouro?! Pode me chamar de KN, é nome provisório, tô pensando num melhor! Sou da Mecânica, DIACIN!",
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "kn_apresentado"
+        }
+      ],
+      "next": "menu",
+      "emotion": "feliz"
+    },
+    "retorno": {
+      "speaker": "kn",
+      "text": "E aí, parceiro(a)! Bora de aventura?",
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "player",
+      "text": "",
+      "choices": [
+        {
+          "text": "Tem algo estranho acontecendo no campus?",
+          "next": "misterio"
+        },
+        {
+          "text": "Você parece bem animado!",
+          "next": "papo"
+        },
+        {
+          "text": "Você perdeu alguma coisa?",
+          "if": {
+            "quest_state": {
+              "id": "q_botton_perdido",
+              "state": "none"
+            }
+          },
+          "next": "botton_quest"
+        },
+        {
+          "text": "Achei este botton. É seu?",
+          "if": [
+            {
+              "quest_state": {
+                "id": "q_botton_perdido",
+                "state": "active"
+              }
+            },
+            {
+              "has_item": "botton_verde"
+            }
+          ],
+          "effects": [
+            {
+              "type": "remove_item",
+              "id": "botton_verde"
+            },
+            {
+              "type": "affinity",
+              "id": "kn",
+              "amount": 10
+            },
+            {
+              "type": "tampinhas",
+              "amount": 5
+            },
+            {
+              "type": "complete_objective",
+              "quest": "q_botton_perdido",
+              "objective": "devolver_botton"
+            },
+            {
+              "type": "set_flag",
+              "flag": "botton_devolvido"
+            }
+          ],
+          "next": "botton_ok"
+        },
+        {
+          "text": "Tchau!",
+          "next": ""
+        }
+      ]
+    },
+    "misterio": {
+      "branch": [
+        {
+          "if": {
+            "affinity_min": {
+              "id": "kn",
+              "value": 10
+            }
+          },
+          "next": "misterio_alto"
+        }
+      ],
+      "next": "misterio_baixo"
+    },
+    "misterio_baixo": {
+      "speaker": "kn",
+      "text": "Hm? Sei lá, eu só durmo nas aulas! Mas a galera anda cochichando sobre o auditório.",
+      "next": "menu"
+    },
+    "misterio_alto": {
+      "speaker": "kn",
+      "text": "Ontem à tarde vi alguém carregando uma caixa pesada, toda coberta, pro auditório. Fiquei curioso mas deu sono.",
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_caixa_auditorio"
+        }
+      ],
+      "next": "menu",
+      "emotion": "surpreso"
+    },
+    "papo": {
+      "branch": [
+        {
+          "if": {
+            "flag": "kn_papo_feito"
+          },
+          "next": "papo_repete"
+        }
+      ],
+      "next": "papo_novo"
+    },
+    "papo_novo": {
+      "speaker": "kn",
+      "text": "Eu quero ganhar dinheiro pra dar uma vida legal pra minha irmãzinha! Aí ela vai achar o irmão o máximo!",
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "kn_papo_feito"
+        },
+        {
+          "type": "affinity",
+          "id": "kn",
+          "amount": 3
+        }
+      ],
+      "next": "menu",
+      "emotion": "feliz"
+    },
+    "papo_repete": {
+      "speaker": "kn",
+      "text": "Já falei da minha irmãzinha, né? Falo de novo se deixar!",
+      "next": "menu"
+    },
+    "botton_quest": {
+      "speaker": "kn",
+      "text": "Ai, meu botton verde sumiu! Foi presente da minha irmã. Se achar, me avisa?",
+      "effects": [
+        {
+          "type": "start_quest",
+          "id": "q_botton_perdido"
+        }
+      ],
+      "next": "menu"
+    },
+    "botton_ok": {
+      "speaker": "kn",
+      "text": "É ELE!! Você é demais! Toma umas tampinhas e minha eterna gratidão!",
+      "next": "menu",
+      "emotion": "feliz"
+    }
+  }
+}

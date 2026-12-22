@@ -1,0 +1,158 @@
+{
+  "clues": [
+    {
+      "id": "c_porteiro",
+      "name": "Porteiro",
+      "type": "pessoa",
+      "description": "Funcionário da guarita. Diz que o auditório está interditado 'para reforma', mas nunca viu operário entrar.",
+      "source": "Conversa na portaria"
+    },
+    {
+      "id": "c_auditorio_interditado",
+      "name": "Auditório Central",
+      "type": "local",
+      "description": "Interditado há semanas, sem previsão de reabertura.",
+      "source": "Porteiro"
+    },
+    {
+      "id": "c_aviso_mural",
+      "name": "Aviso do auditório",
+      "type": "objeto",
+      "description": "Aviso de interdição por reforma. A fita adesiva é nova e ninguém assinou.",
+      "source": "Mural"
+    },
+    {
+      "id": "c_papel_rasgado",
+      "name": "Papel rasgado",
+      "type": "objeto",
+      "description": "Pedaço de ofício com cabeçalho institucional. Falta o resto.",
+      "source": "Lixeira",
+      "extra": [
+        {
+          "flag": "maria_viu_papel",
+          "text": "Maria notou: não há número de protocolo nem carimbo. Não parece um documento oficial."
+        }
+      ]
+    },
+    {
+      "id": "c_amostra_pedra",
+      "name": "Fragmento de rocha",
+      "type": "objeto",
+      "description": "Rocha com poeira esverdeada, achada perto da porta lateral.",
+      "source": "Chão do campus"
+    },
+    {
+      "id": "c_terra_recente",
+      "name": "Terra avermelhada",
+      "type": "objeto",
+      "description": "Terra avermelhada recém-revirada, incomum para essa parte do campus.",
+      "source": "Chão do campus"
+    },
+    {
+      "id": "c_relato_porteiro",
+      "name": "Relato do porteiro",
+      "type": "acontecimento",
+      "description": "Alguém sai do auditório à noite com os sapatos sujos de terra vermelha.",
+      "source": "Porteiro"
+    },
+    {
+      "id": "c_caixa_auditorio",
+      "name": "Caixa pesada",
+      "type": "acontecimento",
+      "description": "KN viu alguém carregando uma caixa coberta e pesada para dentro do auditório.",
+      "source": "KN"
+    },
+    {
+      "id": "c_interdicao_sem_documento",
+      "name": "Interdição sem documento",
+      "type": "acontecimento",
+      "description": "Segundo Maria, a coordenação nega que exista documento formal para a interdição.",
+      "source": "Maria"
+    },
+    {
+      "id": "c_barulho_noturno",
+      "name": "Barulho noturno",
+      "type": "acontecimento",
+      "description": "Sofia ouviu uma furadeira ou algo parecido perto do auditório à noite.",
+      "source": "Sofia"
+    },
+    {
+      "id": "c_escavacao",
+      "name": "Escavação suspeita",
+      "type": "acontecimento",
+      "description": "Alguém está escavando perto do auditório e tentando esconder.",
+      "source": "Dedução"
+    },
+    {
+      "id": "c_interdicao_falsa",
+      "name": "Interdição de fachada",
+      "type": "acontecimento",
+      "description": "A interdição não tem respaldo formal: é só uma desculpa para afastar curiosos.",
+      "source": "Dedução"
+    },
+    {
+      "id": "c_atividade_noturna",
+      "name": "Atividade noturna",
+      "type": "acontecimento",
+      "description": "O auditório é usado à noite para esconder algo pesado.",
+      "source": "Dedução"
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_escavacao",
+      "a": "c_terra_recente",
+      "b": "c_amostra_pedra",
+      "text": "A terra e a rocha vêm do mesmo lugar: alguém está escavando perto do auditório.",
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_escavacao"
+        },
+        {
+          "type": "complete_objective",
+          "quest": "q_auditorio",
+          "objective": "conectar_pistas"
+        },
+        {
+          "type": "set_flag",
+          "flag": "deducao_escavacao"
+        }
+      ]
+    },
+    {
+      "id": "d_interdicao",
+      "a": "c_aviso_mural",
+      "b": "c_interdicao_sem_documento",
+      "text": "O aviso não tem respaldo formal: a interdição é de fachada.",
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_interdicao_falsa"
+        },
+        {
+          "type": "complete_objective",
+          "quest": "q_auditorio",
+          "objective": "conectar_pistas"
+        }
+      ]
+    },
+    {
+      "id": "d_noturna",
+      "a": "c_barulho_noturno",
+      "b": "c_caixa_auditorio",
+      "text": "Barulho à noite e uma caixa pesada: o auditório esconde algo.",
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_atividade_noturna"
+        },
+        {
+          "type": "complete_objective",
+          "quest": "q_auditorio",
+          "objective": "conectar_pistas"
+        }
+      ]
+    }
+  ]
+}

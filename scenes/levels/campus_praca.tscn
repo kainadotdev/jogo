@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://dlcl7d4hu4kci"]
+
+[ext_resource type="Texture2D" uid="uid://bdyfg5x1j3eqw" path="res://assets/maps/campus_praca_ifrn.png" id="2_orfn4"]
+[ext_resource type="Script" uid="uid://b2tisgytrixa1" path="res://scripts/world/level_base.gd" id="lvl"]
+[ext_resource type="Script" uid="uid://cxcepd8ek4nj7" path="res://scripts/world/area_transition.gd" id="trans"]
+
+[sub_resource type="RectangleShape2D" id="c121x266"]
+size = Vector2(121, 266)
+
+[sub_resource type="RectangleShape2D" id="c22x370"]
+size = Vector2(22, 370)
+
+[sub_resource type="RectangleShape2D" id="c30x606"]
+size = Vector2(30, 606)
+
+[sub_resource type="RectangleShape2D" id="c78x906"]
+size = Vector2(78, 906)
+
+[sub_resource type="RectangleShape2D" id="c76x170"]
+size = Vector2(76, 170)
+
+[sub_resource type="RectangleShape2D" id="c73x26"]
+size = Vector2(73, 26)
+
+[sub_resource type="RectangleShape2D" id="c285x26"]
+size = Vector2(285, 26)
+
+[sub_resource type="RectangleShape2D" id="c80x76"]
+size = Vector2(80, 76)
+
+[sub_resource type="RectangleShape2D" id="c20x12"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="c24x18"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="c16x34"]
+size = Vector2(16, 34)
+
+[sub_resource type="RectangleShape2D" id="c50x24"]
+size = Vector2(50, 24)
+
+[sub_resource type="RectangleShape2D" id="c12x10"]
+size = Vector2(12, 10)
+
+[sub_resource type="RectangleShape2D" id="c30x150"]
+size = Vector2(30, 150)
+
+[sub_resource type="RectangleShape2D" id="c8x8"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="c12x16"]
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="c16x1184"]
+size = Vector2(16, 1184)
+
+[sub_resource type="RectangleShape2D" id="c680x16"]
+size = Vector2(680, 16)
+
+[sub_resource type="RectangleShape2D" id="c170x14"]
+size = Vector2(170, 14)
+
+[sub_resource type="RectangleShape2D" id="c80x12"]
+size = Vector2(80, 12)
+
+[node name="CampusPraca" type="Node2D" unique_id=1497858265]
+script = ExtResource("lvl")
+level_id = "campus_praca"
+use_camera_limits = true
+camera_limits = Rect2i(0, 0, 648, 1152)
+
+[node name="Mapa" type="Sprite2D" parent="." unique_id=132296533]
+z_index = -10
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_orfn4")
+centered = false
+
+[node name="Colisoes" type="StaticBody2D" parent="." unique_id=46816510]
+
+[node name="C0" type="CollisionShape2D" parent="Colisoes" unique_id=1420315317]
+position = Vector2(60.5, 733)
+shape = SubResource("c121x266")
+
+[node name="C1" type="CollisionShape2D" parent="Colisoes" unique_id=992322112]
+position = Vector2(11, 325)
+shape = SubResource("c22x370")
+
+[node name="C2" type="CollisionShape2D" parent="Colisoes" unique_id=1478202425]
+position = Vector2(347, 303)
+shape = SubResource("c30x606")
+
+[node name="C3" type="CollisionShape2D" parent="Colisoes" unique_id=1030287986]
+position = Vector2(609, 453)
+shape = SubResource("c78x906")
+
+[node name="C4" type="CollisionShape2D" parent="Colisoes" unique_id=1537665358]
+position = Vector2(610, 1045)
+shape = SubResource("c76x170")
+
+[node name="C5" type="CollisionShape2D" parent="Colisoes" unique_id=1786230199]
+position = Vector2(611.5, 1139)
+shape = SubResource("c73x26")
+
+[node name="C6" type="CollisionShape2D" parent="Colisoes" unique_id=1678318741]
+position = Vector2(432.5, 1139)
+shape = SubResource("c285x26")
+
+[node name="C7" type="CollisionShape2D" parent="Colisoes" unique_id=1595060888]
+position = Vector2(208, 38)
+shape = SubResource("c80x76")
+
+[node name="C8" type="CollisionShape2D" parent="Colisoes" unique_id=487173723]
+position = Vector2(72, 442)
+shape = SubResource("c20x12")
+
+[node name="C9" type="CollisionShape2D" parent="Colisoes" unique_id=2046411840]
+position = Vector2(167, 662)
+shape = SubResource("c20x12")
+
+[node name="C10" type="CollisionShape2D" parent="Colisoes" unique_id=209230583]
+position = Vector2(165, 196)
+shape = SubResource("c20x12")
+
+[node name="C11" type="CollisionShape2D" parent="Colisoes" unique_id=436103935]
+position = Vector2(190, 214)
+shape = SubResource("c20x12")
+
+[node name="C12" type="CollisionShape2D" parent="Colisoes" unique_id=406539385]
+position = Vector2(180, 475)
+shape = SubResource("c24x18")
+
+[node name="C13" type="CollisionShape2D" parent="Colisoes" unique_id=806413750]
+position = Vector2(352, 653)
+shape = SubResource("c16x34")
+
+[node name="C14" type="CollisionShape2D" parent="Colisoes" unique_id=2083382702]
+position = Vector2(313, 302)
+shape = SubResource("c50x24")
+
+[node name="C15" type="CollisionShape2D" parent="Colisoes" unique_id=46131473]
+position = Vector2(372, 899)
+shape = SubResource("c12x10")
+
+[node name="C16" type="CollisionShape2D" parent="Colisoes" unique_id=1798957091]
+position = Vector2(347, 921)
+shape = SubResource("c12x10")
+
+[node name="C17" type="CollisionShape2D" parent="Colisoes" unique_id=174679592]
+position = Vector2(467, 875)
+shape = SubResource("c12x10")
+
+[node name="C18" type="CollisionShape2D" parent="Colisoes" unique_id=1131068217]
+position = Vector2(467, 921)
+shape = SubResource("c12x10")
+
+[node name="C19" type="CollisionShape2D" parent="Colisoes" unique_id=670515058]
+position = Vector2(347, 1113)
+shape = SubResource("c12x10")
+
+[node name="C20" type="CollisionShape2D" parent="Colisoes" unique_id=1655413196]
+position = Vector2(444, 1113)
+shape = SubResource("c12x10")
+
+[node name="C21" type="CollisionShape2D" parent="Colisoes" unique_id=868957718]
+position = Vector2(470, 1010)
+shape = SubResource("c30x150")
+
+[node name="C22" type="CollisionShape2D" parent="Colisoes" unique_id=1218969432]
+position = Vector2(156, 287)
+shape = SubResource("c8x8")
+
+[node name="C23" type="CollisionShape2D" parent="Colisoes" unique_id=567015428]
+position = Vector2(109, 456)
+shape = SubResource("c8x8")
+
+[node name="C24" type="CollisionShape2D" parent="Colisoes" unique_id=1661065065]
+position = Vector2(180, 686)
+shape = SubResource("c8x8")
+
+[node name="C25" type="CollisionShape2D" parent="Colisoes" unique_id=2066811207]
+position = Vector2(34, 538)
+shape = SubResource("c12x16")
+
+[node name="C26" type="CollisionShape2D" parent="Colisoes" unique_id=1517498179]
+position = Vector2(58, 538)
+shape = SubResource("c12x16")
+
+[node name="C27" type="CollisionShape2D" parent="Colisoes" unique_id=192880701]
+position = Vector2(-8, 576)
+shape = SubResource("c16x1184")
+
+[node name="C28" type="CollisionShape2D" parent="Colisoes" unique_id=216128694]
+position = Vector2(656, 576)
+shape = SubResource("c16x1184")
+
+[node name="C29" type="CollisionShape2D" parent="Colisoes" unique_id=863617348]
+position = Vector2(324, -8)
+shape = SubResource("c680x16")
+
+[node name="C30" type="CollisionShape2D" parent="Colisoes" unique_id=830085211]
+position = Vector2(324, 1160)
+shape = SubResource("c680x16")
+
+[node name="Entities" type="Node2D" parent="." unique_id=221433195]
+y_sort_enabled = true
+
+[node name="VoltaPortaria" type="Area2D" parent="." unique_id=131704080]
+position = Vector2(200, 975)
+script = ExtResource("trans")
+target_level = "res://scenes/onboarding/registration_area.tscn"
+target_position = Vector2(436, 46)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VoltaPortaria" unique_id=1319808725]
+shape = SubResource("c170x14")
+
+[node name="ParaCorredor" type="Area2D" parent="." unique_id=114714485]
+position = Vector2(290, 6)
+script = ExtResource("trans")
+target_level = "res://scenes/levels/campus_corredor.tscn"
+target_position = Vector2(290, 1110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParaCorredor" unique_id=2007080681]
+shape = SubResource("c80x12")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=708409683]
+position = Vector2(250, 935)

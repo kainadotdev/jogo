@@ -1,0 +1,136 @@
+{
+  "interactions": [
+    {
+      "id": "aviso_auditorio",
+      "name": "Aviso no mural",
+      "title": "Aviso no mural",
+      "prompt": "Examinar",
+      "text": "\"AUDITÓRIO CENTRAL INTERDITADO PARA REFORMA. PREVISÃO: A DEFINIR.\"\n\nO papel está amarelado, mas a fita adesiva parece nova. Ninguém assinou.",
+      "repeat_text": "O mesmo aviso. Nenhuma assinatura.",
+      "once": true,
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_aviso_mural"
+        },
+        {
+          "type": "complete_objective",
+          "quest": "q_auditorio",
+          "objective": "examinar_aviso"
+        }
+      ],
+      "sprite": "mural"
+    },
+    {
+      "id": "lixeira_papel",
+      "name": "Lixeira",
+      "title": "Lixeira",
+      "prompt": "Vasculhar",
+      "text": "Entre embalagens, um pedaço de papel rasgado com cabeçalho de ofício. Falta o resto.",
+      "repeat_text": "Só lixo comum.",
+      "once": true,
+      "effects": [
+        {
+          "type": "give_item",
+          "id": "papel_rasgado"
+        },
+        {
+          "type": "tampinhas",
+          "amount": 2
+        },
+        {
+          "type": "complete_objective",
+          "quest": "q_auditorio",
+          "objective": "achar_pista_estranha"
+        }
+      ],
+      "sprite": "lixeira_azul"
+    },
+    {
+      "id": "lixeira_tampinhas",
+      "name": "Lixeira",
+      "title": "Lixeira",
+      "prompt": "Vasculhar",
+      "text": "Algumas tampinhas perdidas no fundo da lixeira.",
+      "repeat_text": "Já vasculhei aqui.",
+      "once": true,
+      "effects": [
+        {
+          "type": "tampinhas",
+          "amount": 3
+        }
+      ],
+      "sprite": "lixeira_cinza"
+    },
+    {
+      "id": "pedra_estranha",
+      "name": "Pedra no chão",
+      "title": "Pedra no chão",
+      "prompt": "Examinar",
+      "text": "Um fragmento de rocha com poeira esverdeada. Em volta, a terra é de um tom avermelhado fora do comum.",
+      "repeat_text": "Só terra revirada.",
+      "once": true,
+      "effects": [
+        {
+          "type": "give_item",
+          "id": "amostra_pedra"
+        },
+        {
+          "type": "add_clue",
+          "id": "c_terra_recente"
+        },
+        {
+          "type": "complete_objective",
+          "quest": "q_auditorio",
+          "objective": "achar_pista_estranha"
+        }
+      ],
+      "sprite": "pedra_estranha"
+    },
+    {
+      "id": "botton_banco",
+      "name": "Banco do jardim",
+      "title": "Banco do jardim",
+      "prompt": "Examinar",
+      "text": "Um botton verde brilha entre as plantas ao lado do banco. Parece de alguém.",
+      "repeat_text": "Só plantas.",
+      "once": true,
+      "effects": [
+        {
+          "type": "give_item",
+          "id": "botton_verde"
+        },
+        {
+          "type": "complete_objective",
+          "quest": "q_botton_perdido",
+          "objective": "achar_botton"
+        }
+      ],
+      "sprite": "banco"
+    },
+    {
+      "id": "portao_auditorio",
+      "name": "Portão do corredor",
+      "if": {
+        "has_item": "cracha_temporario"
+      },
+      "locked_text": "Cadeado. Requer o crachá temporário.",
+      "unlocked_text": "Você passa o crachá. O portão destrava.",
+      "effects": [
+        {
+          "type": "complete_objective",
+          "quest": "q_auditorio",
+          "objective": "abrir_portao"
+        }
+      ]
+    },
+    {
+      "id": "zona_restrita",
+      "name": "Zona restrita",
+      "if": {
+        "has_item": "cracha_temporario"
+      },
+      "warn_text": "Você não deveria estar aqui sem crachá! Alguém pode ver."
+    }
+  ]
+}

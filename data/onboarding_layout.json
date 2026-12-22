@@ -1,0 +1,35 @@
+{
+"legend": {
+"T": "wall_inner_top",
+"I": "wall_inner",
+"o": "floor_porcelain",
+"k": "floor_checker",
+"c": "carpet",
+"f": "fence",
+"t": "tactile"
+},
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIT",
+"TIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIT",
+"TkkkkkkkkkkkkkkkkkkkkkkkkkkkTccccccccccT",
+"TkkkkkkkkkkkkkkkkkkkkkkkkkkkTccccccccccT",
+"TkkkkkkkkkkkkkkkkkkkkkkkkkkkTccccccccccT",
+"TkkkkkkkkkkkkkkkkkkkkkkkkkkkTccccccccccT",
+"TkkkkkkkkkkkkkkkkkkkkkkkkkkkTccccccccccT",
+"TkkkkkkkkkkkkkkkkkkkkkkkkkkkTccccccccccT",
+"TkkkkkkkkkkkkkkkkkkkkkkkkkkkTccccccccccT",
+"TkkkkkkkkkkkkkkkkkkkkkkkkkkkTccccccccccT",
+"TffffffffffooffooffoofffffffTccccccccccT",
+"ToooooooooottoottoottoooooooTccccccccccT",
+"ToooooooooooooooooooooooooooTccccccccccT",
+"TooooooooooooooooooooooooooooccccccccccT",
+"TooooooooooooooooooooooooooooccccccccccT",
+"TooooooooooooooooooooooooooooccccccccccT",
+"ToooooooooooooooooooooooooooTccccccccccT",
+"ToooooooooooooooooooooooooooTccccccccccT",
+"ToooooooooooooooooooooooooooTccccccccccT",
+"ToooooooooooooooooooooooooooTccccccccccT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+]
+}

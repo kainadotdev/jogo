@@ -1,0 +1,106 @@
+{
+  "id": "maria_main",
+  "nodes": {
+    "start": {
+      "branch": [
+        {
+          "if": {
+            "flag": "maria_apresentada"
+          },
+          "next": "retorno"
+        }
+      ],
+      "next": "intro"
+    },
+    "intro": {
+      "speaker": "maria",
+      "text": "Olá. Maria, ao menos por enquanto — é nome provisório. Sou da DIACON. Você parece perdido(a); precisa de ajuda?",
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "maria_apresentada"
+        }
+      ],
+      "next": "menu"
+    },
+    "retorno": {
+      "speaker": "maria",
+      "text": "Olá novamente. Em que posso ajudar?",
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "player",
+      "text": "",
+      "choices": [
+        {
+          "text": "Você sabe algo sobre o interdito do auditório?",
+          "next": "aud"
+        },
+        {
+          "text": "Pode olhar este papel rasgado?",
+          "if": [
+            {
+              "has_clue": "c_papel_rasgado"
+            },
+            {
+              "not_flag": "maria_viu_papel"
+            }
+          ],
+          "effects": [
+            {
+              "type": "set_flag",
+              "flag": "maria_viu_papel"
+            },
+            {
+              "type": "affinity",
+              "id": "maria",
+              "amount": 3
+            }
+          ],
+          "next": "papel"
+        },
+        {
+          "text": "Tchau.",
+          "next": ""
+        }
+      ]
+    },
+    "aud": {
+      "branch": [
+        {
+          "if": {
+            "affinity_min": {
+              "id": "maria",
+              "value": 15
+            }
+          },
+          "next": "aud_alto"
+        }
+      ],
+      "next": "aud_baixo"
+    },
+    "aud_baixo": {
+      "speaker": "maria",
+      "text": "Não vou especular sem provas. Traga evidências e conversamos.",
+      "next": "menu"
+    },
+    "aud_alto": {
+      "speaker": "maria",
+      "text": "Interditar um espaço do campus exige comunicado formal. Pedi o documento na coordenação e disseram que 'não existe'. Isso é irregular.",
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_interdicao_sem_documento"
+        }
+      ],
+      "next": "menu",
+      "emotion": "bravo"
+    },
+    "papel": {
+      "speaker": "maria",
+      "text": "Parte de um ofício... sem número de protocolo nem carimbo. Interessante. Isso não parece oficial.",
+      "next": "menu",
+      "emotion": "surpreso"
+    }
+  }
+}

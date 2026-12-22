@@ -1,0 +1,14 @@
+{
+  "id": "porteiro_cadastro",
+  "nodes": {
+    "start": {"branch": [
+      {"if": {"flag": "onb_granted"}, "next": "liberado_ok"},
+      {"if": {"flag": "onb_registered"}, "next": "liberado"},
+      {"if": {"flag": "onb_alerted"}, "next": "lembrete"}
+    ], "next": "padrao"},
+    "padrao": {"speaker": "porteiro", "text": "Bom dia! Para entrar no campus é só passar pela catraca.", "next": ""},
+    "lembrete": {"speaker": "porteiro", "emotion": "neutro", "text": "O cadastro é na sala à direita. Faça lá e depois volte à catraca.", "next": ""},
+    "liberado": {"speaker": "porteiro", "emotion": "feliz", "text": "Seu cadastro já está no sistema, {player}. Pode usar a catraca!", "next": ""},
+    "liberado_ok": {"speaker": "porteiro", "emotion": "feliz", "text": "Tudo certo por aqui, {player}. Boa aula!", "next": ""}
+  }
+}

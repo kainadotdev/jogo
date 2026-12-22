@@ -1,0 +1,16 @@
+{
+  "shops": [
+    {
+      "id": "cantina",
+      "name": "Cantina",
+      "stock": [
+        {
+          "item_id": "rosquinha"
+        },
+        {
+          "item_id": "caderno_de_anotacoes"
+        }
+      ]
+    }
+  ]
+}

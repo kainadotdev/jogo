@@ -1,0 +1,198 @@
+{
+  "_note": "Fichas baseadas em diacin_1_0.pdf (KN), diacon_1_0.pdf (Maria) e diaren_1_0.pdf (Sofia). Campos marcados 'provisional' não vêm das fichas.",
+  "characters": [
+    {
+      "id": "kn",
+      "display_name": "KN",
+      "name_status": "provisional",
+      "directorate": "DIACIN",
+      "course": "Mecânica",
+      "group": "alunos",
+      "color": "#7ec850",
+      "age": 14,
+      "birthday": "25/03",
+      "role": "Calouro aliado de DIACIN. Alívio cômico e porta de entrada para a vida estudantil.",
+      "mystery_relation": "PROVISÓRIO: viu movimento suspeito ao se esconder para cochilar perto do auditório.",
+      "base_affinity": 5,
+      "accepts_gifts": true,
+      "loves": [
+        "botton_verde"
+      ],
+      "likes": [
+        "rosquinha"
+      ],
+      "dislikes": [],
+      "bribe": "refuses",
+      "gift_reactions": {
+        "love": "Meu botton favorito!! Valeu demais!",
+        "like": "Eita, comida! Você é o melhor!",
+        "neutral": "Valeu! Vou guardar... ou comer. Depende.",
+        "dislike": "Hm... não é bem o meu estilo."
+      },
+      "profile": [
+        {
+          "min": -100,
+          "text": "Calouro de Mecânica (DIACIN). Animado, falante e incapaz de ficar parado. Usa vários bottons."
+        },
+        {
+          "min": 10,
+          "text": "Quer ganhar dinheiro para dar uma vida melhor à família e à irmãzinha."
+        },
+        {
+          "min": 30,
+          "text": "Morre de medo de que a irmã caçula o ache um fracassado. A preguiça é a maior inimiga dele."
+        }
+      ]
+    },
+    {
+      "id": "maria",
+      "display_name": "Maria",
+      "name_status": "provisional",
+      "directorate": "DIACON",
+      "course": "",
+      "group": "alunos",
+      "color": "#9b6ad8",
+      "age": 16,
+      "birthday": "11/08",
+      "role": "Calouro aliada de DIACON. Voz da regra e da razão; checa a legalidade do mistério.",
+      "mystery_relation": "PROVISÓRIO: sabe que a interdição do auditório não tem documento formal.",
+      "base_affinity": 0,
+      "accepts_gifts": true,
+      "loves": [
+        "caderno_de_anotacoes"
+      ],
+      "likes": [],
+      "dislikes": [
+        "papel_rasgado"
+      ],
+      "bribe": "refuses",
+      "gift_reactions": {
+        "love": "Um caderno organizado... Obrigada. De verdade.",
+        "like": "Obrigada. É gentil da sua parte.",
+        "neutral": "Agradeço, mas não precisava.",
+        "dislike": "Isso está rasgado. Por favor, não traga bagunça."
+      },
+      "profile": [
+        {
+          "min": -100,
+          "text": "Calouro(a) de DIACON. Séria, observadora e organizada. Sempre segue as regras."
+        },
+        {
+          "min": 15,
+          "text": "Quer ser advogada ou juíza para tornar o mundo mais justo."
+        },
+        {
+          "min": 35,
+          "text": "Seu pai foi condenado injustamente quando ela tinha 5 anos. Isso moldou a obsessão dela por justiça."
+        }
+      ]
+    },
+    {
+      "id": "sofia",
+      "display_name": "Sofia",
+      "name_status": "provisional",
+      "directorate": "DIAREN",
+      "course": "Controle Ambiental",
+      "group": "alunos",
+      "color": "#e8743b",
+      "age": 15,
+      "birthday": "13/07",
+      "role": "Calouro aliada de DIAREN. Competitiva e caótica; traz energia e rivalidade.",
+      "mystery_relation": "PROVISÓRIO: ouviu barulho de obra perto do auditório à noite.",
+      "base_affinity": 0,
+      "accepts_gifts": true,
+      "loves": [],
+      "likes": [
+        "rosquinha"
+      ],
+      "dislikes": [],
+      "bribe": "refuses",
+      "profile": [
+        {
+          "min": -100,
+          "text": "Calouro de Controle Ambiental (DIAREN). Competitiva, caótica, visual meio grunge."
+        },
+        {
+          "min": 15,
+          "text": "Vive para competir e ganhar medalhas. Quer mostrar que consegue."
+        },
+        {
+          "min": 35,
+          "text": "Cresceu sendo comparada à irmã mais nova, que também entrou no IF. Tem medo de não ser boa o bastante."
+        }
+      ]
+    },
+    {
+      "id": "porteiro",
+      "display_name": "Porteiro",
+      "name_status": "provisional",
+      "directorate": "Segurança",
+      "course": "",
+      "group": "funcionarios",
+      "color": "#8a8f98",
+      "role": "PROVISÓRIO: funcionário da guarita. Dá o primeiro objetivo, controla crachás e testa o sistema de suspeita/suborno.",
+      "base_affinity": 0,
+      "accepts_gifts": true,
+      "loves": [
+        "rosquinha"
+      ],
+      "likes": [],
+      "dislikes": [],
+      "bribe": "accepts",
+      "profile": [
+        {
+          "min": -100,
+          "text": "Funcionário da portaria. Vê tudo que entra e sai do campus."
+        },
+        {
+          "min": 15,
+          "text": "Confia em quem o trata bem. Já viu coisas estranhas à noite."
+        }
+      ]
+    },
+    {
+      "id": "cantina",
+      "display_name": "Tia da Cantina",
+      "name_status": "provisional",
+      "directorate": "Cantina",
+      "course": "",
+      "group": "funcionarios",
+      "color": "#d9a441",
+      "role": "PROVISÓRIO: vendedora da cantina. Introduz a economia de tampinhas.",
+      "base_affinity": 0,
+      "accepts_gifts": false,
+      "loves": [],
+      "likes": [],
+      "dislikes": [],
+      "bribe": "refuses",
+      "profile": [
+        {
+          "min": -100,
+          "text": "Cuida da cantina e das rosquinhas famosas do campus."
+        }
+      ]
+    },
+    {
+      "id": "atendente",
+      "display_name": "Atendente do cadastro",
+      "name_status": "provisional",
+      "directorate": "Secretaria",
+      "course": "",
+      "group": "funcionarios",
+      "color": "#a86a45",
+      "role": "PROVISÓRIO: atendente da sala de cadastro. Tira a foto e registra o estudante novo.",
+      "base_affinity": 0,
+      "accepts_gifts": false,
+      "loves": [],
+      "likes": [],
+      "dislikes": [],
+      "bribe": "refuses",
+      "profile": [
+        {
+          "min": -100,
+          "text": "Atende os estudantes novos na sala de cadastro."
+        }
+      ]
+    }
+  ]
+}

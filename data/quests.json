@@ -1,0 +1,80 @@
+{
+  "quests": [
+    {
+      "id": "q_auditorio",
+      "title": "O mistério do auditório",
+      "type": "principal",
+      "auto_start": true,
+      "description": "O auditório central está interditado e algo não cheira bem. Descubra o que está acontecendo.",
+      "objectives": [
+        {
+          "id": "falar_porteiro",
+          "text": "Conversar com o porteiro",
+          "hint": "O porteiro fica na guarita, perto do portão."
+        },
+        {
+          "id": "examinar_aviso",
+          "text": "Examinar o aviso no mural",
+          "hint": "Chegue perto de um objeto: um contorno branco indica que dá para examinar (E)."
+        },
+        {
+          "id": "achar_pista_estranha",
+          "text": "Encontrar algo estranho pelo campus",
+          "hint": "Lixeiras e cantos esquecidos escondem coisas."
+        },
+        {
+          "id": "conectar_pistas",
+          "text": "Conectar duas pistas no quadro de pistas",
+          "hint": "Abra o quadro (C), marque duas pistas como A e B e use Conectar."
+        },
+        {
+          "id": "abrir_portao",
+          "text": "Entrar no corredor do auditório",
+          "optional": true,
+          "hint": "Você precisa de um crachá temporário. O porteiro pode ajudar."
+        }
+      ],
+      "rewards": {
+        "tampinhas": 10,
+        "effects": [
+          {
+            "type": "set_flag",
+            "flag": "capitulo1_concluido"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q_botton_perdido",
+      "title": "O botton perdido do KN",
+      "type": "secundaria",
+      "description": "KN perdeu um botton que ganhou da irmã. Ajude-o a encontrar.",
+      "objectives": [
+        {
+          "id": "achar_botton",
+          "text": "Encontrar o botton verde",
+          "hint": "Procure em áreas verdes e bancos."
+        },
+        {
+          "id": "devolver_botton",
+          "text": "Devolver o botton ao KN"
+        }
+      ],
+      "rewards": {}
+    },
+    {
+      "id": "q_rosquinha_porteiro",
+      "title": "Um favor para o porteiro",
+      "type": "secundaria",
+      "description": "O porteiro aceita ajudar se você trouxer algo da cantina.",
+      "objectives": [
+        {
+          "id": "levar_rosquinha",
+          "text": "Levar uma rosquinha ao porteiro",
+          "hint": "A cantina vende rosquinhas por 3 tampinhas."
+        }
+      ],
+      "rewards": {}
+    }
+  ]
+}

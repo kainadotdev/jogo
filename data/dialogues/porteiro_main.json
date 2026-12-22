@@ -1,0 +1,279 @@
+{
+  "id": "porteiro_main",
+  "nodes": {
+    "start": {
+      "branch": [
+        {
+          "if": {
+            "suspicion_min": 60
+          },
+          "next": "suspeito"
+        },
+        {
+          "if": {
+            "flag": "porteiro_apresentado"
+          },
+          "next": "retorno"
+        }
+      ],
+      "next": "intro"
+    },
+    "intro": {
+      "speaker": "porteiro",
+      "text": "Ei, você aí! Calouro, né? Bem-vindo ao CNAT. Eu fico aqui na guarita e vejo tudo que entra e sai.",
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "porteiro_apresentado"
+        },
+        {
+          "type": "add_clue",
+          "id": "c_porteiro"
+        },
+        {
+          "type": "complete_objective",
+          "quest": "q_auditorio",
+          "objective": "falar_porteiro"
+        }
+      ],
+      "next": "intro2",
+      "emotion": "feliz"
+    },
+    "intro2": {
+      "speaker": "porteiro",
+      "text": "Um conselho: fique longe do auditório central. Está interditado há semanas 'para reforma'. Só que nunca vi pedreiro nenhum entrar lá.",
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_auditorio_interditado"
+        }
+      ],
+      "next": "intro3"
+    },
+    "intro3": {
+      "speaker": "porteiro",
+      "text": "Se quiser entender o que está acontecendo, comece pelo aviso no mural. E converse com os outros calouros.",
+      "next": "menu"
+    },
+    "retorno": {
+      "speaker": "porteiro",
+      "text": "Voltou, calouro. Precisa de algo?",
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "player",
+      "text": "",
+      "choices": [
+        {
+          "text": "O que você sabe sobre o auditório?",
+          "next": "info"
+        },
+        {
+          "text": "Preciso de um crachá para entrar no corredor.",
+          "next": "cracha"
+        },
+        {
+          "text": "Trouxe a rosquinha que você queria.",
+          "if": [
+            {
+              "quest_state": {
+                "id": "q_rosquinha_porteiro",
+                "state": "active"
+              }
+            },
+            {
+              "has_item": "rosquinha"
+            }
+          ],
+          "effects": [
+            {
+              "type": "remove_item",
+              "id": "rosquinha"
+            },
+            {
+              "type": "affinity",
+              "id": "porteiro",
+              "amount": 10
+            },
+            {
+              "type": "tampinhas",
+              "amount": 3
+            },
+            {
+              "type": "complete_objective",
+              "quest": "q_rosquinha_porteiro",
+              "objective": "levar_rosquinha"
+            }
+          ],
+          "next": "rosquinha_ok"
+        },
+        {
+          "text": "Só vim dizer oi. Tchau!",
+          "next": ""
+        }
+      ]
+    },
+    "info": {
+      "branch": [
+        {
+          "if": {
+            "affinity_min": {
+              "id": "porteiro",
+              "value": 15
+            }
+          },
+          "next": "info_alto"
+        }
+      ],
+      "next": "info_baixo"
+    },
+    "info_baixo": {
+      "speaker": "porteiro",
+      "text": "Só sei o que está no aviso. Para eu falar mais, você precisa ganhar minha confiança.",
+      "next": "menu"
+    },
+    "info_alto": {
+      "speaker": "porteiro",
+      "text": "Já que você é de confiança: já vi gente saindo do auditório de noite com os sapatos sujos de terra vermelha. Isso não é obra de reforma.",
+      "effects": [
+        {
+          "type": "add_clue",
+          "id": "c_relato_porteiro"
+        }
+      ],
+      "next": "menu",
+      "emotion": "surpreso"
+    },
+    "rosquinha_ok": {
+      "speaker": "porteiro",
+      "text": "Opa! Ainda quentinha! Você é gente boa, calouro.",
+      "next": "menu",
+      "emotion": "feliz"
+    },
+    "cracha": {
+      "branch": [
+        {
+          "if": {
+            "has_item": "cracha_temporario"
+          },
+          "next": "cracha_tem"
+        },
+        {
+          "if": {
+            "affinity_min": {
+              "id": "porteiro",
+              "value": 10
+            }
+          },
+          "next": "cracha_confia"
+        }
+      ],
+      "next": "cracha_negado"
+    },
+    "cracha_tem": {
+      "speaker": "porteiro",
+      "text": "Você já está com um crachá! Não abusa.",
+      "next": "menu"
+    },
+    "cracha_confia": {
+      "speaker": "porteiro",
+      "text": "Você é gente boa. Crachá temporário, só por hoje. Depois devolve.",
+      "effects": [
+        {
+          "type": "give_item",
+          "id": "cracha_temporario"
+        },
+        {
+          "type": "reputation",
+          "group": "funcionarios",
+          "amount": 2
+        }
+      ],
+      "next": "menu"
+    },
+    "cracha_negado": {
+      "speaker": "porteiro",
+      "text": "Crachá? Sem chance. Eu nem te conheço direito.",
+      "choices": [
+        {
+          "text": "Entendi. Volto depois.",
+          "next": "menu"
+        },
+        {
+          "text": "Posso te fazer um favor?",
+          "if": {
+            "quest_state": {
+              "id": "q_rosquinha_porteiro",
+              "state": "none"
+            }
+          },
+          "effects": [
+            {
+              "type": "start_quest",
+              "id": "q_rosquinha_porteiro"
+            }
+          ],
+          "next": "favor"
+        },
+        {
+          "text": "E se eu te der 10 tampinhas por fora? (suborno)",
+          "if": {
+            "tampinhas_min": 10
+          },
+          "next": "suborno"
+        }
+      ],
+      "emotion": "bravo"
+    },
+    "favor": {
+      "speaker": "porteiro",
+      "text": "Hum... Traz uma rosquinha da cantina e eu começo a confiar em você.",
+      "next": "menu"
+    },
+    "suborno": {
+      "speaker": "porteiro",
+      "text": "Hmm... Isso nunca aconteceu, ok? Toma o crachá. E some daqui.",
+      "effects": [
+        {
+          "type": "tampinhas",
+          "amount": -10
+        },
+        {
+          "type": "give_item",
+          "id": "cracha_temporario"
+        },
+        {
+          "type": "suspicion",
+          "amount": 10
+        },
+        {
+          "type": "reputation",
+          "group": "funcionarios",
+          "amount": -3
+        },
+        {
+          "type": "set_flag",
+          "flag": "subornou_porteiro"
+        }
+      ],
+      "next": "menu"
+    },
+    "suspeito": {
+      "speaker": "porteiro",
+      "text": "Eu estou de olho em você. Ande na linha ou eu aviso a coordenação.",
+      "choices": [
+        {
+          "text": "Desculpa, vou me comportar.",
+          "effects": [
+            {
+              "type": "suspicion",
+              "amount": -10
+            }
+          ],
+          "next": ""
+        }
+      ],
+      "emotion": "bravo"
+    }
+  }
+}
