@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://d1mrrqkj4sga7"
+path="res://.godot/imported/dvd_pixel.fnt-f57afc01c6b22b2af972b6ecf5e6fd3a.fontdata"
+
+[deps]
+
+source_file="res://assets/ui/fonts/dvd_pixel.fnt"
+dest_files=["res://.godot/imported/dvd_pixel.fnt-f57afc01c6b22b2af972b6ecf5e6fd3a.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
